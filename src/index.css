@@ -1,0 +1,252 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* Premium Educational Platform Design System - Apple-inspired grayscale with glassmorphism */
+
+@layer base {
+  :root {
+    /* World-Class Light Theme - Blue Accent */
+    --background: 0 0% 100%;
+    --foreground: 220 15% 10%;
+
+    --card: 0 0% 97%;
+    --card-foreground: 220 15% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 10%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 10% 95%;
+    --secondary-foreground: 220 15% 15%;
+
+    --muted: 220 10% 94%;
+    --muted-foreground: 220 10% 40%;
+
+    --accent: 217 91% 95%;
+    --accent-foreground: 217 91% 30%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 88%;
+    --input: 220 13% 91%;
+    --ring: 217 91% 60%;
+
+    --radius: 1rem;
+
+    /* Premium Blue Accents */
+    --blue-accent: 217 91% 60%;
+    --blue-accent-light: 217 91% 95%;
+    --blue-accent-dark: 217 91% 45%;
+
+    /* Advanced Glassmorphism */
+    --glass-bg: 0 0% 100% / 0.7;
+    --glass-border: 220 13% 85% / 0.4;
+    --glass-shadow: 220 20% 15% / 0.12;
+
+    /* Premium shadows */
+    --shadow-sm: 0 2px 12px hsl(var(--glass-shadow));
+    --shadow-md: 0 4px 20px hsl(var(--glass-shadow)), 0 2px 6px hsl(220 20% 20% / 0.03);
+    --shadow-lg: 0 10px 40px hsl(var(--glass-shadow)), 0 4px 10px hsl(220 20% 20% / 0.04);
+    --shadow-xl: 0 25px 70px hsl(220 20% 20% / 0.14), 0 10px 20px hsl(220 20% 20% / 0.08);
+
+    /* Buttery smooth animations */
+    --transition-fast: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 450ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: 600ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .dark {
+    /* World-Class Dark Theme - Blue Accent */
+    --background: 220 23% 7%;
+    --foreground: 220 5% 97%;
+
+    --card: 220 20% 10%;
+    --card-foreground: 220 5% 97%;
+
+    --popover: 220 23% 7%;
+    --popover-foreground: 220 5% 97%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 14%;
+    --secondary-foreground: 220 5% 97%;
+
+    --muted: 220 15% 12%;
+    --muted-foreground: 220 8% 60%;
+
+    --accent: 220 15% 15%;
+    --accent-foreground: 220 5% 97%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 16%;
+    --ring: 217 91% 60%;
+
+    /* Premium Blue Accents */
+    --blue-accent: 217 91% 60%;
+    --blue-accent-light: 217 91% 20%;
+    --blue-accent-dark: 217 91% 75%;
+
+    --glass-bg: 220 20% 12% / 0.7;
+    --glass-border: 220 15% 25% / 0.4;
+    --glass-shadow: 220 30% 3% / 0.7;
+
+    --shadow-sm: 0 2px 12px hsl(var(--glass-shadow));
+    --shadow-md: 0 4px 20px hsl(var(--glass-shadow)), 0 2px 6px hsl(220 30% 5% / 0.25);
+    --shadow-lg: 0 10px 40px hsl(var(--glass-shadow)), 0 4px 10px hsl(220 30% 5% / 0.25);
+    --shadow-xl: 0 25px 70px hsl(220 30% 3% / 0.7), 0 10px 20px hsl(220 30% 3% / 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Glassmorphism effect */
+  .glass {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    border: 1px solid hsl(var(--glass-border));
+  }
+
+  .glass-strong {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    border: 1px solid hsl(var(--glass-border));
+  }
+
+  /* Premium card styles */
+  .premium-card {
+    @apply rounded-3xl shadow-md transition-all duration-500 ease-out;
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+  }
+
+  .premium-card:hover {
+    @apply shadow-xl;
+    transform: translateY(-4px);
+    border-color: hsl(var(--blue-accent) / 0.3);
+  }
+
+  /* Blue accent utilities */
+  .text-blue-accent {
+    color: hsl(var(--blue-accent));
+  }
+
+  .bg-blue-accent {
+    background-color: hsl(var(--blue-accent));
+  }
+
+  .bg-blue-accent-light {
+    background-color: hsl(var(--blue-accent-light));
+  }
+
+  .border-blue-accent {
+    border-color: hsl(var(--blue-accent));
+  }
+
+  /* Loading animation */
+  .loader {
+    width: 48px;
+    height: 48px;
+    border: 4px solid hsl(var(--border));
+    border-bottom-color: hsl(var(--blue-accent));
+    border-radius: 50%;
+    display: inline-block;
+    animation: rotation 1s linear infinite;
+  }
+
+  @keyframes rotation {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Interactive elements */
+  .interactive {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .interactive:hover {
+    @apply shadow-md;
+    transform: translateY(-2px);
+  }
+
+  .interactive:active {
+    @apply scale-[0.98];
+  }
+
+  /* Smooth fade in animation */
+  .fade-in {
+    animation: fadeIn var(--transition-slow) ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Gradient text effect */
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(var(--foreground)), hsl(var(--muted-foreground)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Smooth scroll */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Better scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 5px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
+}

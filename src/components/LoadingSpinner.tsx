@@ -1,0 +1,29 @@
+import { motion } from "framer-motion";
+
+interface LoadingSpinnerProps {
+  size?: "sm" | "md" | "lg";
+  text?: string;
+}
+
+export const LoadingSpinner = ({ size = "md", text }: LoadingSpinnerProps) => {
+  const sizeClasses = {
+    sm: "w-6 h-6 border-2",
+    md: "w-12 h-12 border-3",
+    lg: "w-16 h-16 border-4"
+  };
+
+  return (
+    <div className="flex flex-col items-center justify-center gap-4">
+      <div className={`loader ${sizeClasses[size]}`}></div>
+      {text && (
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="text-muted-foreground text-sm"
+        >
+          {text}
+        </motion.p>
+      )}
+    </div>
+  );
+};
