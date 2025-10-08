@@ -17,6 +17,7 @@ import AllIndiaMockTest from "./pages/AllIndiaMockTest";
 import Profile from "./pages/Profile";
 import DoubtSolver from "./pages/DoubtSolver";
 import TopicExplanation from "./pages/TopicExplanation";
+import UserManual from "./pages/UserManual";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -31,6 +32,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Landing />} />
             <Route path="/about" element={<About />} />
+            <Route path="/user-manual" element={<UserManual />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/auth/signin" element={<SignIn />} />
             <Route path="/auth/signup" element={<SignUp />} />
