@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
 import { GraduationCap, Moon, Sun } from "lucide-react";
 import { useTheme } from "@/contexts/ThemeContext";
 import { motion } from "framer-motion";
@@ -41,19 +42,15 @@ export const Navbar = () => {
             </div>
 
             <div className="flex items-center space-x-4">
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={toggleTheme}
-                className="p-2 rounded-lg hover:bg-accent transition-colors"
-                aria-label="Toggle theme"
-              >
-                {theme === "light" ? (
-                  <Moon className="w-5 h-5" />
-                ) : (
-                  <Sun className="w-5 h-5" />
-                )}
-              </motion.button>
+              <div className="flex items-center space-x-3 px-4 py-2 rounded-full bg-accent/30 border border-border/50">
+                <Sun className="w-4 h-4 text-muted-foreground" />
+                <Switch
+                  checked={theme === "dark"}
+                  onCheckedChange={toggleTheme}
+                  className="data-[state=checked]:bg-primary"
+                />
+                <Moon className="w-4 h-4 text-muted-foreground" />
+              </div>
               <Link to="/auth/signin">
                 <Button variant="ghost" className="interactive">
                   Sign In
